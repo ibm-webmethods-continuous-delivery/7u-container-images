@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1
-ARG __base_edge_image=iwhicr.azurecr.io/webmethods-edge-runtime:12.0.6.0
+ARG __base_edge_image=iwhicr.azurecr.io/webmethods-edge-runtime:12.0.7.0
 
 FROM ${__base_edge_image} AS jarsource
 

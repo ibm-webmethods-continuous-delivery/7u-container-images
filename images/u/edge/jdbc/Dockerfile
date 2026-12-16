@@ -1,4 +1,4 @@
-ARG __edge_image=iwhicr.azurecr.io/webmethods-edge-runtime:12.0.6.0
+ARG __edge_image=iwhicr.azurecr.io/webmethods-edge-runtime:12.0.7.0
 
 FROM ${__edge_image} AS wmpcli
 
@@ -9,7 +9,7 @@ ARG __guest_is_home=${__guest_wm_home}/IntegrationServer
 # mode=0444 allows the non-root sagadmin user to read it (default 0400 is root-only).
 RUN --mount=type=secret,id=wpm_token,mode=0444 \
     test -s /run/secrets/wpm_token || { echo "YOU MUST SET --secret id=wpm_token"; exit 1; } && \
-    ${__guest_wm_home}/wpm/bin/wpm.sh install WmJDBCAdapter:10.3.10.25 \
+    ${__guest_wm_home}/wpm/bin/wpm.sh install WmJDBCAdapter:10.3.10.26 \
         -d ${__guest_is_home} \
         -wr licensed \
         -ad true \
