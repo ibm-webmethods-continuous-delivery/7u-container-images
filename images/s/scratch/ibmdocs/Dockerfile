@@ -12,7 +12,8 @@ RUN apk upgrade \
     && apk update \
     && apk add --no-cache go musl-dev git ca-certificates
 
-ARG VERSION=ibmdocs/v0.0.7
+#ARG VERSION=ibmdocs/v0.2.0-draft
+ARG VERSION=v0.3.1-draft
 ARG GIT_REPO=https://github.com/ibm-webmethods-continuous-delivery/7u-cli-tools.git
 
 WORKDIR /build
@@ -41,6 +42,10 @@ FROM scratch
 COPY --from=builder /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/
 
 COPY --from=builder /build/ibmdocs /ibmdocs
-COPY --from=builder /build/code/ibmdocs/util/skills/ibmdocs/SKILL.md /SKILL.md
+COPY --from=builder /build/code/ibmdocs/util/skills/ibmdocs/SKILL.md /skills/ibmdocs/SKILL.md
+
+# scratch has no $HOME, so the data folder cannot be derived from ~/.cache.
+# Mount a volume on /data, or override this variable (or pass --data).
+ENV IWCD_IBMDOCS_DATA_FOLDER=/data
 
 ENTRYPOINT ["/ibmdocs"]
