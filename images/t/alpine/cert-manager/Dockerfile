@@ -9,7 +9,7 @@ FROM ${__base_image}
 ARG __cert_mgr_scripts_home=/opt/cert-mgr
 ARG __pu_home="${__cert_mgr_scripts_home}/util/PU_HOME"
 # Dependency -> posix utils
-ARG __iwcd_pu_tag=v0.1.5
+ARG __iwcd_pu_tag=v0.1.6
 ARG __iwcd_base_url=https://raw.githubusercontent.com/ibm-webmethods-continuous-delivery/2l-posix-shell-utils/refs/tags/${__iwcd_pu_tag}
 
 # Environment variables

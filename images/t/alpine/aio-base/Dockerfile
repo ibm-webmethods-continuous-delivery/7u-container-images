@@ -2,7 +2,7 @@ ARG __base_image=iwcd-aio-base-s:alpine
 FROM ${__base_image} AS stage1
 
 # Dependency -> posix utils
-ARG __iwcd_pu_tag=v0.1.5
+ARG __iwcd_pu_tag=v0.1.6
 ARG __iwcd_base_url=https://raw.githubusercontent.com/ibm-webmethods-continuous-delivery/2l-posix-shell-utils/refs/tags/${__iwcd_pu_tag}
 
 # Our code

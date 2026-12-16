@@ -10,7 +10,7 @@ FROM ${__base_image}
 ARG __provided_assets_home=/opt/ft-test-client
 
 # Dependency -> posix utils
-ARG __iwcd_pu_tag=v0.1.5
+ARG __iwcd_pu_tag=v0.1.6
 ARG __iwcd_base_url=https://raw.githubusercontent.com/ibm-webmethods-continuous-delivery/2l-posix-shell-utils/refs/tags/${__iwcd_pu_tag}
 # PU_HOME: where posix-shell-utils code files are cached at build time
 ARG __pu_home="${__provided_assets_home}/util/PU_HOME"
