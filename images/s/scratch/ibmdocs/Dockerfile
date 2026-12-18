@@ -12,8 +12,7 @@ RUN apk upgrade \
     && apk update \
     && apk add --no-cache go musl-dev git ca-certificates
 
-#ARG VERSION=ibmdocs/v0.2.0-draft
-ARG VERSION=v0.3.1-draft
+ARG VERSION=ibmdocs/v0.3.2
 ARG GIT_REPO=https://github.com/ibm-webmethods-continuous-delivery/7u-cli-tools.git
 
 WORKDIR /build

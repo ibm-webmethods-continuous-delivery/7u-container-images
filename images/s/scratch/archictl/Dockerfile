@@ -12,7 +12,7 @@ RUN apk upgrade \
     && apk update \
     && apk add --no-cache go musl-dev git ca-certificates
 
-ARG VERSION=archictl/v0.0.7
+ARG VERSION=archictl/v0.3.2
 ARG GIT_REPO=https://github.com/ibm-webmethods-continuous-delivery/7u-cli-tools.git
 
 WORKDIR /build
